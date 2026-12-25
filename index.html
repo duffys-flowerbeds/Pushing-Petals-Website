@@ -187,7 +187,8 @@ function show(paths){
   msg.hidden = true;
   names.forEach(function(name){
     var j = jobs[name], total = j.before.length + j.after.length + j.more.length;
-    var cover = j.after[0] || j.before[0] || j.more[0];
+    var all = j.after.concat(j.before, j.more);
+    var cover = all.find(function(p){ return /-cover\.\w+$/i.test(p); }) || all[0];
     var b = mk("button", "job");
     b.setAttribute("aria-label", "Open " + pretty(name));
     var im = new Image(); im.src = src(cover); im.alt = pretty(name); im.loading = "lazy"; im.decoding = "async";
